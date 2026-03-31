@@ -21,6 +21,12 @@ export default function LoginScreen() {
     checkLoginStatus();
   }, []);
 
+  type User = {
+    user : string;
+    email: string;
+    password: string;
+  };
+
   const handleLogin = async () => {
     try {
       const storedUsers = await AsyncStorage.getItem("users");

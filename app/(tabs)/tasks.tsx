@@ -56,10 +56,8 @@ export default function TasksScreen() {
 
   return (
     <View style={styles.container}>
-      {/* Title */}
-      <Text style={styles.title}>📝 Mes tâches</Text>
+      <Text style={styles.title}>Mes tâches</Text>
 
-      {/* Task List */}
       <ScrollView style={styles.taskList}>
         {tasks.length === 0 && <Text style={styles.noTasks}>Aucune tâche pour le moment.</Text>}
 
@@ -70,7 +68,6 @@ export default function TasksScreen() {
         ))}
       </ScrollView>
 
-      {/* Buttons */}
       <TouchableOpacity style={styles.button} onPress={() => router.push("/tasks/new")}>
         <Text style={styles.buttonText}>Créer une tâche</Text>
       </TouchableOpacity>
@@ -86,10 +83,10 @@ const styles = StyleSheet.create({
   },
 
   title: {
-    fontSize: 36,         // un peu plus grand
+    fontSize: 36,         
     fontWeight: "bold",
     marginBottom: 25,
-    color: "#ff9b65",     // couleur accent moderne
+    color: "#ff9b65",     
     textAlign: "center",
   },
 

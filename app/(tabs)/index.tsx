@@ -1,4 +1,4 @@
-import { default as AsyncStorage, default as multiRemove } from "@react-native-async-storage/async-storage";
+import { default as AsyncStorage } from "@react-native-async-storage/async-storage";
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
@@ -20,10 +20,6 @@ export default function HomeScreen() {
     setIsLogged(false);
   };
 
-  const clearOldData = async () => {
-    await multiRemove(['user', 'users', 'isLogged']);
-    setIsLogged(false);
-  };
 
   return (
     <View style={styles.container}>
@@ -41,9 +37,6 @@ export default function HomeScreen() {
             <Text style={styles.buttonOutlineText}>Inscription</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.clearButton} onPress={clearOldData}>
-            <Text style={styles.clearButtonText}>Effacer les anciennes données</Text>
-          </TouchableOpacity>
         </>
       ) : (
         <>
